@@ -1,0 +1,29 @@
+# Maven
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+/.idea/
+*.iml
+/.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+
+# Docker
+docker-compose.override.yml
+
+# Dependency caches
+/.m2/
+node_modules/
+
+# other
+*.class
+*.env
+
+*.jar
+/.m2/

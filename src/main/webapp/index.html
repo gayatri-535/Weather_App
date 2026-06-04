@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="theme-color" content="#14213d">
+    <title>Weather Atlas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <span class="eyebrow">Classic Weather Journal</span>
+                <h1>Weather Atlas</h1>
+                <p>Type a city and reveal a refined forecast card with temperature, wind, visibility, and sky conditions.</p>
+
+                <form id="weatherForm" class="search-form" autocomplete="off">
+                    <label class="sr-only" for="city">City name</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="city" name="city" placeholder="Enter a city name" aria-label="City name">
+                        <button type="submit">Explore forecast</button>
+                    </div>
+                    <p id="errorMsg" class="error-banner" role="status" aria-live="polite">Please enter the name of a place.</p>
+                    <p id="loadingMsg" class="loading-banner" role="status" aria-live="polite">Consulting the weather atlas...</p>
+                </form>
+            </div>
+
+            <aside class="hero-side">
+                <div class="glass-card stat-card stat-card-large">
+                    <span class="stat-label">India Time (IST)</span>
+                    <strong id="ist-time">--:--</strong>
+                    <p id="ist-date" style="margin-top:8px; color: rgba(255,248,236,0.82);">Loading...</p>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-label">Compass</span>
+                    <div id="compass" style="display:flex; align-items:center; gap:12px;">
+                        <div class="compass-rose" aria-hidden="true">
+                            <div class="compass-pointer" id="compass-pointer"></div>
+                        </div>
+                        <div style="flex:1">
+                            <div id="compass-status" style="color: rgba(255,248,236,0.9);">Use device orientation or see wind direction</div>
+                            <div id="compass-deg" style="font-family:monospace; margin-top:6px;">--°</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-label">Endpoint</span>
+                    <code>/weather</code>
+                </div>
+                <div class="glass-card stat-card">
+                    <span class="stat-label">Status</span>
+                    <code>/health</code>
+                </div>
+            </aside>
+        </section>
+
+        <section id="results" class="forecast-panel" aria-live="polite" hidden>
+            <div class="forecast-header">
+                <div>
+                    <span id="res-date" class="forecast-date"></span>
+                    <h2 id="res-city"></h2>
+                    <p id="res-description" class="forecast-description"></p>
+                </div>
+                <div class="weather-badge" id="res-badge">--</div>
+            </div>
+
+            <div class="forecast-main">
+                <div class="temperature-block">
+                    <img id="res-icon" alt="Weather condition icon" class="weather-icon" hidden>
+                    <div>
+                        <span class="temp-label">Current temperature</span>
+                        <div class="temp-value"><span id="res-temp">--</span><sup>°C</sup></div>
+                        <p id="res-time" class="forecast-time"></p>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <article class="metric-tile">
+                        <span>Feels like</span>
+                        <strong id="res-feels">--</strong>
+                    </article>
+                    <article class="metric-tile">
+                        <span>Humidity</span>
+                        <strong id="res-humidity">--</strong>
+                    </article>
+                    <article class="metric-tile">
+                        <span>Wind</span>
+                        <strong id="res-wind">--</strong>
+                    </article>
+                    <article class="metric-tile">
+                        <span>Visibility</span>
+                        <strong id="res-visibility">--</strong>
+                    </article>
+                    <article class="metric-tile">
+                        <span>Pressure</span>
+                        <strong id="res-pressure">--</strong>
+                    </article>
+                    <article class="metric-tile">
+                        <span>Cloud cover</span>
+                        <strong id="res-clouds">--</strong>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <p>Built as a classic weather dashboard with Java, Jetty, and OpenWeatherMap.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
